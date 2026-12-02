@@ -10,7 +10,7 @@ export function ProjectCard({ project, variant = "card", index = 0 }: { project:
   const projectHref = `/projects/${project.slug}`;
 
   return (
-    <article className={`project-card ${variant === "row" ? "project-card-row" : ""}`} data-tilt="">
+    <article className={`project-card ${variant === "row" ? "project-card-row" : ""}`}>
       <div className="project-media">
         {preview ? (
           <Image src={preview.src} alt={preview.alt} width={preview.width} height={preview.height} sizes="(max-width: 1050px) 100vw, 58vw" loading={index === 0 ? "eager" : "lazy"} />
