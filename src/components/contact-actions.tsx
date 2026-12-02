@@ -25,8 +25,8 @@ export function ContactActions() {
 
   return (
     <div className="contact-actions">
-      <button className="button" onClick={copyEmail}>{status === "Email copied." ? <Check /> : <Copy />} {status === "Email copied." ? "Email copied" : "Copy email"}</button>
-      <a className="button button-secondary" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent("Portfolio inquiry for Lester Yvan P. Ramirez")}`}><Mail /> Open email client</a>
+      <a className="button" href={`mailto:${portfolioConfig.email}?subject=${encodeURIComponent("Portfolio inquiry for Lester Yvan P. Ramirez")}`}><Mail aria-hidden="true" /> Email me</a>
+      <button className="button button-secondary" onClick={copyEmail}>{status === "Email copied." ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />} {status === "Email copied." ? "Email copied" : "Copy email"}</button>
       <p className={`copy-status ${status ? "copy-status-visible" : ""}`} role="status" aria-live="polite">{status}</p>
     </div>
   );
