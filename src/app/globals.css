@@ -268,10 +268,6 @@ kbd svg { width: 11px; height: 11px; }
 [data-tilt]::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), color-mix(in oklch, var(--accent) 20%, transparent), transparent 60%); transition: opacity var(--dur) var(--ease-out); }
 [data-tilt]:hover::before, [data-tilt].is-pressed::before { opacity: 1; }
 .project-card.did-press .project-icon { animation: flip-y .7s var(--ease-out); }
-.project-card:has(a:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 3px; }
-.project-card h3 a:focus-visible { outline: none; }
-/* Whole card is the hit area */
-.project-card h3 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
 .project-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--surface-2); }
 .project-media > img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .6s var(--ease-out); }
 .project-card:hover .project-media > img { transform: scale(1.03); }
@@ -292,10 +288,9 @@ kbd svg { width: 11px; height: 11px; }
 .project-role { margin-top: 24px; padding-top: 16px; display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--border); font-size: .82rem; line-height: 1.5; }
 .project-role small { color: var(--text-muted); font: var(--label); white-space: nowrap; }
 .project-role span { text-align: right; color: var(--text-secondary); }
-.project-case-link { margin-top: auto; padding-top: 24px; display: inline-flex; align-items: center; gap: 8px; color: var(--text-primary); font: 600 .92rem/1 var(--font-sans); transition: color var(--dur-fast) var(--ease-out); }
-.project-case-link svg { width: 16px; height: 16px; transition: transform var(--dur) var(--ease-out); }
-.project-card:hover .project-case-link { color: var(--accent-text); }
-.project-card:hover .project-case-link svg { transform: translate(3px, -3px); }
+.project-title-link { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: .22em; }
+.project-title-link:hover { color: var(--accent-text); text-decoration-color: currentColor; }
+.project-card-actions { margin-top: auto; padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 
 .project-grid-browser { grid-template-columns: 1fr; gap: 24px; }
 .project-grid-browser > div { min-width: 0; }
@@ -412,6 +407,12 @@ kbd svg { width: 11px; height: 11px; }
 .case-facts div:last-child { flex: 3 1 360px; }
 .case-facts small { color: var(--text-muted); }
 .case-facts strong { font-size: .88rem; line-height: 1.6; font-weight: 500; }
+.hatian-example { margin-bottom: clamp(32px, 5vw, 68px); padding: clamp(22px, 4vw, 48px); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-1); }
+.hatian-example h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); }
+.hatian-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 20px 28px; margin-top: 22px; padding-inline-start: 1.25em; list-style: decimal; }
+.hatian-steps li::marker { color: var(--accent-text); font-weight: 600; }
+.hatian-steps h3 { margin-bottom: 6px; font-size: 1.08rem; }
+.project-contact { padding-block: 24px; border-block: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
 .case-hero-media { position: relative; padding-bottom: clamp(24px, 4vw, 56px); }
 .case-hero-frame { position: relative; overflow: hidden; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-1); box-shadow: var(--shadow); }
 .case-hero-frame img { width: 100%; height: auto; }

@@ -66,6 +66,7 @@ export type Project = {
   constraints: string[];
   contribution?: string;
   liveUrl?: string;
+  demoUrl?: string;
   repositoryUrl?: string;
   embedUrl?: string;
   visualType?: "game";
