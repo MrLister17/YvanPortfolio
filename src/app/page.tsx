@@ -15,18 +15,16 @@ const skillGroups = [
 ];
 
 export default function Home() {
-  const [featuredProject, ...otherProjects] = projects;
-
   return (
     <>
-      <HomeHero project={featuredProject} />
+      <HomeHero />
 
       <section id="selected-work" className="section-shell section-block numbered-section">
         <Reveal variant="mask" className="section-heading">
-          <div><span className="eyebrow">01 · Selected work</span><h2>More selected projects.</h2></div>
-          <p>A regulatory research assistant, a workbook automation tool, an AI cardio coach, and a browser game. Open any of them to see how it works and what I built.</p>
+          <div><span className="eyebrow">01 · Selected work</span><h2>Selected projects.</h2></div>
+          <p>From splitting a bill to automating regulatory research, these case studies show what I built and why.</p>
         </Reveal>
-        <div className="project-grid" data-reveal-group="">{otherProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div>
+        <div className="project-grid" data-reveal-group="">{projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}</div>
         <div className="section-link"><Link className="text-link" href="/projects">Explore all projects <ArrowRight /></Link></div>
       </section>
 
