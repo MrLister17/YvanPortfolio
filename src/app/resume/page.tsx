@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { ArrowRight, Download, ExternalLink, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
@@ -7,12 +8,11 @@ import { certificationNames, experience, leadership, profile, skillGroups } from
 import { projects } from "@/content/projects";
 import styles from "./resume.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Résumé",
-  description:
-    "Résumé for Lester Yvan P. Ramirez, Research Analyst in AI Development & Automation: experience, projects, skills, education, certifications, and contact links.",
-  alternates: { canonical: "/resume" },
-};
+  description: "Résumé for Lester Yvan P. Ramirez, Research Analyst in AI Development & Automation: experience, projects, skills, education, certifications, and contact links.",
+  path: "/resume",
+});
 
 export default function ResumePage() {
   return (

@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { ArrowRight, Bot, ListChecks } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { portfolioConfig } from "@/config/portfolio";
 import { experience, leadership } from "@/content/experience";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experience",
   description: "Yvan Ramirez's experience: Research Analyst in AI Development & Automation at UL Solutions, AI internship, earlier roles, and leadership.",
-  alternates: { canonical: "/experience" },
-};
+  path: "/experience",
+});
 
 const focusAreas = [
   { icon: Bot, title: "AI-assisted research and workbook automation" },
@@ -23,7 +24,7 @@ export default function ExperiencePage() {
   return (
     <>
       <section className="page-hero section-shell">
-        <span className="eyebrow">Experience / Current role</span>
+        <span className="eyebrow">Current role</span>
         <h1>{currentRole.title} at <em>{currentRole.company}.</em></h1>
         <p>I work in {currentRole.team}, building AI-assisted research applications and workflow automation for regulatory research.</p>
       </section>
@@ -37,7 +38,7 @@ export default function ExperiencePage() {
 
       <section className="section-shell section-block">
         <Reveal variant="mask" className="section-heading">
-          <div><span className="eyebrow">01 · What I work on</span><h2>Research tools people can check and trust.</h2></div>
+          <div><span className="eyebrow">What I work on</span><h2>Research tools people can check and trust.</h2></div>
           <p>The work covers two builds: the GMA Research Assistant for AI-assisted regulatory research, and GMA DataReady for workbook automation in Microsoft 365.</p>
         </Reveal>
         <div className="feature-grid" data-reveal-group="">
@@ -53,7 +54,7 @@ export default function ExperiencePage() {
       </section>
 
       <section className="section-shell section-block evidence-section">
-        <Reveal variant="mask"><span className="eyebrow">02 · How I got here</span><h2>Internship, campus roles, and leadership.</h2></Reveal>
+        <Reveal variant="mask"><span className="eyebrow">How I got here</span><h2>Internship, campus roles, and leadership.</h2></Reveal>
         <div className="experience-list" data-reveal-group="">
           {earlier.map((job) => (
             <div className="resume-entry" key={`${job.role}-${job.organization}`}>

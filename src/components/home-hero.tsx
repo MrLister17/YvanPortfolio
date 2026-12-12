@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
+import { ProtectedPortrait } from "@/components/protected-portrait";
 import { portfolioConfig } from "@/config/portfolio";
 
 export function HomeHero() {
@@ -24,12 +24,8 @@ export function HomeHero() {
       </div>
       <figure className="hero-profile">
         <div className="hero-portrait">
-          <Image src="/images/profile/img-3863.jpg" alt="Yvan Ramirez outdoors" width={1440} height={1920} sizes="(max-width: 760px) 92vw, (max-width: 1050px) 580px, 35vw" preload />
+          <ProtectedPortrait alt="Graduation portrait of Yvan Ramirez" sizes="(max-width: 760px) 92vw, (max-width: 1050px) 580px, 35vw" priority />
         </div>
-        <figcaption className="hero-profile-caption">
-          <span>{portfolioConfig.currentRole.title} · {portfolioConfig.currentRole.company}</span>
-          <Link className="text-link" href="/resume">View résumé <ArrowRight aria-hidden="true" /></Link>
-        </figcaption>
       </figure>
     </section>
   );

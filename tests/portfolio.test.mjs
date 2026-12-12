@@ -31,3 +31,35 @@ test("sitemap, robots, and manifest are configured", () => {
     assert.equal(existsSync(new URL(`../${file}`, import.meta.url)), true, `${file} is missing`);
   }
 });
+
+test("every page builds its share metadata from the shared helper", () => {
+  // Next.js drops the parent openGraph object when a page sets its own, so pages
+  // that skip the helper lose their share image or show the homepage title.
+  for (const page of ["about", "projects", "experience", "resume", "contact", "lab", "projects/[slug]"]) {
+    assert.match(read(`src/app/${page}/page.tsx`), /pageMetadata\(/, `${page} does not use pageMetadata`);
+  }
+  assert.match(read("src/config/seo.ts"), /images: \[shareImage\]/);
+});
+
+test("case studies list constraints once", () => {
+  const caseStudy = read("src/app/projects/[slug]/page.tsx");
+  assert.equal(caseStudy.match(/project\.constraints\.map/g)?.length, 1);
+});
+
+test("the portrait is shown through the protected component", () => {
+  for (const file of ["src/components/home-hero.tsx", "src/app/about/page.tsx"]) {
+    const source = read(file);
+    assert.match(source, /<ProtectedPortrait /, `${file} does not use ProtectedPortrait`);
+    assert.doesNotMatch(source, /img-3863\.jpg/, `${file} still shows the old portrait`);
+  }
+  assert.match(read("src/app/globals.css"), /\.protected-portrait-shield \{ position: absolute; inset: 0; \}/);
+});
+
+test("the site keeps its motion and labels calm", () => {
+  const css = read("src/app/globals.css");
+  const feedback = read("src/components/feedback.tsx");
+  const home = read("src/app/page.tsx");
+  assert.doesNotMatch(css, /data-tilt|fx-spark|@keyframes boing|rotateX\(-16deg\)/);
+  assert.doesNotMatch(feedback, /vibrate|fx-spark|setTilt/);
+  assert.doesNotMatch(home, /\d\d \/ (Work|About|Skills|Experience|Contact)|home-monogram/);
+});
