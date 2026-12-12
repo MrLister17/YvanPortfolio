@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/config/seo";
+import { ProtectedPortrait } from "@/components/protected-portrait";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, ExternalLink } from "lucide-react";
@@ -57,7 +58,7 @@ export default function AboutPage() {
         </Reveal>
         <Reveal variant="fade" className={`identity-card ${styles.profileCard}`}>
           <figure className={styles.profilePhoto}>
-            <Image src="/images/profile/img-3863.jpg" alt="Portrait of Lester Yvan P. Ramirez outdoors" width={1440} height={1920} sizes="(max-width: 800px) 100vw, 34vw" priority />
+            <ProtectedPortrait alt="Graduation portrait of Lester Yvan P. Ramirez" sizes="(max-width: 800px) 100vw, 34vw" priority />
           </figure>
           <dl><div><dt>Full name</dt><dd>{portfolioConfig.name}</dd></div><div><dt>Current role</dt><dd>{portfolioConfig.currentRole.title}, {portfolioConfig.currentRole.team}, {portfolioConfig.currentRole.company}</dd></div><div><dt>Program</dt><dd>{portfolioConfig.program}</dd></div><div><dt>Specialization</dt><dd>{portfolioConfig.specialization}</dd></div><div><dt>Status</dt><dd>{portfolioConfig.academicLevel} · Dean&apos;s Lister</dd></div><div><dt>School</dt><dd>{portfolioConfig.school}</dd></div></dl>
         </Reveal>

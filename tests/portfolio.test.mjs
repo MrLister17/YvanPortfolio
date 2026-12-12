@@ -45,3 +45,12 @@ test("case studies list constraints once", () => {
   const caseStudy = read("src/app/projects/[slug]/page.tsx");
   assert.equal(caseStudy.match(/project\.constraints\.map/g)?.length, 1);
 });
+
+test("the portrait is shown through the protected component", () => {
+  for (const file of ["src/components/home-hero.tsx", "src/app/about/page.tsx"]) {
+    const source = read(file);
+    assert.match(source, /<ProtectedPortrait /, `${file} does not use ProtectedPortrait`);
+    assert.doesNotMatch(source, /img-3863\.jpg/, `${file} still shows the old portrait`);
+  }
+  assert.match(read("src/app/globals.css"), /\.protected-portrait-shield \{ position: absolute; inset: 0; \}/);
+});
