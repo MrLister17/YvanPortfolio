@@ -63,3 +63,7 @@ test("the site keeps its motion and labels calm", () => {
   assert.doesNotMatch(feedback, /vibrate|fx-spark|setTilt/);
   assert.doesNotMatch(home, /\d\d \/ (Work|About|Skills|Experience|Contact)|home-monogram/);
 });
+
+test("no practicum report is served from public/", () => {
+  assert.equal(existsSync(new URL("../public/documents/practicum-narrative-report.pdf", import.meta.url)), false);
+});

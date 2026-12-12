@@ -6,7 +6,7 @@ import { useEffect } from "react";
 const PRESSABLE = [
   ".button", ".icon-button", ".command-trigger", ".filter-tabs button", ".project-card", ".architecture-step button",
   ".rag-steps button", ".back-to-top", ".text-link", ".desktop-nav a", ".mobile-nav a", ".wordmark", "summary",
-  ".stack-dot", ".stack-plate", ".gallery-grid button", ".footer-links a", ".hero-social a", ".home-contact-actions a",
+  ".gallery-grid button", ".footer-links a", ".hero-social a", ".home-contact-actions a",
   ".contact-panel a", ".project-pagination a", ".command-results button", ".command-footer button", ".back-link", ".scroll-cue",
 ].join(", ");
 /** Quick taps on phones end before :active paints, so the pressed state is held this long. */
