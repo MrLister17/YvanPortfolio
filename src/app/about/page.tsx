@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Award, ExternalLink } from "lucide-react";
@@ -7,11 +8,11 @@ import { portfolioConfig } from "@/config/portfolio";
 import { profile, skillGroups } from "@/content/experience";
 import styles from "./about.module.css";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: "Profile and technical interests of Yvan Ramirez, a BS Computer Science graduate specializing in machine learning.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const interests = ["Applied artificial intelligence", "Machine learning", "Retrieval-augmented generation", "AI-assisted research", "Workflow automation", "Full-stack development", "Mobile development", "Data processing", "User-centered product design", "AI evaluation and reliability"];
 

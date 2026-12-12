@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/brand-icons";
 import { ContactActions } from "@/components/contact-actions";
 import { portfolioConfig } from "@/config/portfolio";
 
-export const metadata: Metadata = { title: "Contact", description: "Contact Yvan Ramirez about applied AI, machine-learning, full-stack, mobile, or collaboration opportunities.", alternates: { canonical: "/contact" } };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact",
+  description: "Contact Yvan Ramirez about applied AI, machine-learning, full-stack, mobile, or collaboration opportunities.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

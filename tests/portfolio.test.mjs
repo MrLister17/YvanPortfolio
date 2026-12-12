@@ -31,3 +31,17 @@ test("sitemap, robots, and manifest are configured", () => {
     assert.equal(existsSync(new URL(`../${file}`, import.meta.url)), true, `${file} is missing`);
   }
 });
+
+test("every page builds its share metadata from the shared helper", () => {
+  // Next.js drops the parent openGraph object when a page sets its own, so pages
+  // that skip the helper lose their share image or show the homepage title.
+  for (const page of ["about", "projects", "experience", "resume", "contact", "lab", "projects/[slug]"]) {
+    assert.match(read(`src/app/${page}/page.tsx`), /pageMetadata\(/, `${page} does not use pageMetadata`);
+  }
+  assert.match(read("src/config/seo.ts"), /images: \[shareImage\]/);
+});
+
+test("case studies list constraints once", () => {
+  const caseStudy = read("src/app/projects/[slug]/page.tsx");
+  assert.equal(caseStudy.match(/project\.constraints\.map/g)?.length, 1);
+});

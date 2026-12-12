@@ -4,6 +4,7 @@ import { Header } from "@/components/header";
 import { BackToTop } from "@/components/back-to-top";
 import { Feedback } from "@/components/feedback";
 import { getSiteUrl, portfolioConfig } from "@/config/portfolio";
+import { shareImage } from "@/config/seo";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./scrollbar.css";
@@ -39,10 +40,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
+    url: "/",
     title: `${portfolioConfig.name} - Applied AI Developer`,
     description: portfolioConfig.supportingHeadline,
     siteName: `${portfolioConfig.shortName} Portfolio`,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${portfolioConfig.name} - ${portfolioConfig.headline}` }],
+    images: [shareImage],
   },
   twitter: { card: "summary_large_image", title: `${portfolioConfig.name} - Applied AI Developer`, description: portfolioConfig.supportingHeadline, images: ["/og.png"] },
   robots: { index: true, follow: true },

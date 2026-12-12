@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { RagExplorer } from "@/components/rag-explorer";
 
-export const metadata: Metadata = { title: "Lab", description: "An interactive walk-through of how a retrieval-augmented answer is built and reviewed.", alternates: { canonical: "/lab" } };
+export const metadata: Metadata = pageMetadata({
+  title: "Lab",
+  description: "An interactive walk-through of how a retrieval-augmented answer is built and reviewed.",
+  path: "/lab",
+});
 
 export default function LabPage() {
   return (

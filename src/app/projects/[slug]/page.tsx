@@ -7,6 +7,7 @@ import { AiSpotlight } from "@/components/ai-spotlight";
 import { ArchitectureExplorer } from "@/components/architecture-explorer";
 import { CaseHeroMedia } from "@/components/case-hero-media";
 import { Gallery } from "@/components/gallery";
+import { pageMetadata } from "@/config/seo";
 import { projects, getProject } from "@/content/projects";
 
 export function generateStaticParams() { return projects.map((project) => ({ slug: project.slug })); }
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) return {};
-  return { title: project.seo.title, description: project.seo.description, alternates: { canonical: `/projects/${project.slug}` }, openGraph: { title: project.seo.title, description: project.seo.description, type: "article" } };
+  return pageMetadata({ title: project.seo.title, description: project.seo.description, path: `/projects/${project.slug}`, type: "article" });
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -79,7 +80,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       {project.architecture.length > 0 && <section className="section-shell section-block architecture-section"><div className="section-heading"><div><span className="eyebrow">Architecture explorer</span><h2>How the pieces fit together.</h2></div><p>Select a component to see what it does. This is a simplified view of the implemented system.</p></div><ArchitectureExplorer nodes={project.architecture} />{isHatian && projectFacts}</section>}
       {project.challenges.length > 0 && <section className="section-shell section-block challenges-grid"><div><span className="eyebrow">Challenges</span><h2>Problems I had to solve.</h2></div><div>{project.challenges.map((item) => <details key={item.challenge}><summary>{item.challenge}<span aria-hidden="true"><Plus /></span></summary><p>{item.response}</p></details>)}</div></section>}
       {(project.outcomes.length > 0 || project.lessons.length > 0) && <section className="section-shell section-block lessons-grid" data-reveal-group="">{project.outcomes.length > 0 && <div><span className="eyebrow">Outcomes</span>{project.outcomes.map((item) => <p key={item}>{item}</p>)}</div>}{project.lessons.length > 0 && <div><span className="eyebrow">Lessons</span>{project.lessons.map((item) => <p key={item}>{item}</p>)}</div>}</section>}
-      {(project.constraints.length > 0 || project.visibilityNote) && <section className="section-shell section-block case-limitations"><div><span className="eyebrow">Good to know</span><h2>Scope and limits.</h2></div><div>{project.constraints.length > 0 && <ul>{project.constraints.map((constraint) => <li key={constraint}>{constraint}</li>)}</ul>}{project.visibilityNote && <p>{project.visibilityNote}</p>}</div></section>}
+      {/* Constraints are already listed in the overview, so this section only adds the visibility note. */}
+      {project.visibilityNote && <section className="section-shell section-block case-limitations"><div><span className="eyebrow">Good to know</span><h2>Scope and limits.</h2></div><div><p>{project.visibilityNote}</p></div></section>}
       <section className="section-shell project-contact" aria-label="Contact about this project">
         <p>Want to talk about this project?</p>
         <Link className="text-link" href="/contact"><Mail aria-hidden="true" /> Get in touch</Link>

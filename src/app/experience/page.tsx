@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 import Link from "next/link";
 import { ArrowRight, Bot, ListChecks } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 import { portfolioConfig } from "@/config/portfolio";
 import { experience, leadership } from "@/content/experience";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experience",
   description: "Yvan Ramirez's experience: Research Analyst in AI Development & Automation at UL Solutions, AI internship, earlier roles, and leadership.",
-  alternates: { canonical: "/experience" },
-};
+  path: "/experience",
+});
 
 const focusAreas = [
   { icon: Bot, title: "AI-assisted research and workbook automation" },
