@@ -7,8 +7,8 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div>
-          <span className="eyebrow">Start a conversation</span>
-          <h2>Thoughtful software starts with a clear problem.</h2>
+          <span className="eyebrow">Contact</span>
+          <h2>Email me about a role, a project, or a collaboration.</h2>
           <a className="text-link large-link" href={`mailto:${portfolioConfig.email}`}>{portfolioConfig.email} <ArrowUpRight /></a>
         </div>
         <div className="footer-links">

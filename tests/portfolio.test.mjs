@@ -54,3 +54,12 @@ test("the portrait is shown through the protected component", () => {
   }
   assert.match(read("src/app/globals.css"), /\.protected-portrait-shield \{ position: absolute; inset: 0; \}/);
 });
+
+test("the site keeps its motion and labels calm", () => {
+  const css = read("src/app/globals.css");
+  const feedback = read("src/components/feedback.tsx");
+  const home = read("src/app/page.tsx");
+  assert.doesNotMatch(css, /data-tilt|fx-spark|@keyframes boing|rotateX\(-16deg\)/);
+  assert.doesNotMatch(feedback, /vibrate|fx-spark|setTilt/);
+  assert.doesNotMatch(home, /\d\d \/ (Work|About|Skills|Experience|Contact)|home-monogram/);
+});

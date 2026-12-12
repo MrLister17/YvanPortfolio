@@ -26,10 +26,6 @@ export function HomeHero() {
         <div className="hero-portrait">
           <ProtectedPortrait alt="Graduation portrait of Yvan Ramirez" sizes="(max-width: 760px) 92vw, (max-width: 1050px) 580px, 35vw" priority />
         </div>
-        <figcaption className="hero-profile-caption">
-          <span>{portfolioConfig.currentRole.title} · {portfolioConfig.currentRole.company}</span>
-          <Link className="text-link" href="/resume">View résumé <ArrowRight aria-hidden="true" /></Link>
-        </figcaption>
       </figure>
     </section>
   );

@@ -164,21 +164,19 @@ Reuse these before inventing anything new. All live in the "Motion" block of
 | Theme switch | view transition circle spreading from the toggle button | origin-aware |
 | Moving highlight | `motion` `layoutId` (nav indicator) | shared element |
 
-### 3D and press feedback (Yvan asked for these explicitly, on mobile too)
+### Press feedback (calm by Yvan's choice, Dec 2026)
 
-Yvan wants obvious 3D motion and exaggerated feedback on every click and tap. Lean
-toward more feedback, not less. `src/components/feedback.tsx` provides it site-wide:
+Yvan first asked for obvious 3D motion and big press effects, then in December 2026
+chose a calmer, simpler design and asked for them to go. Keep motion small:
 
 | Need | Use |
 |------|-----|
-| Anything clickable answers a press | Add its selector to `PRESSABLE` in `feedback.tsx`. It then gets `.is-pressed` (held at least 170ms so quick taps show), `.did-press` on release, a spark at the contact point, and a haptic tick on phones. Style those two classes. |
-| Bigger burst for primary actions | Add the selector to `BIG`. |
-| 3D tilt that follows the pointer | `data-tilt=""` on the element. It reads `--rx/--ry` (rotation), `--px/--py` (-1..1 position), `--gx/--gy` (glare). On touch screens (`hover: none`) the same variables are driven by **scroll position**, because a tap is too short to see a tilt. Yvan tested on an iPhone and reported tilt "not working" when it only reacted to presses: always check tilt in a touch-emulated browser while scrolling. |
-| Tilt values without transforming the element itself | `data-tilt-source=""` (the hero stack). |
-| Physical button | `.button`: sits on a 4px `--edge` and sinks into it when pressed. |
-| Release bounce | `animation: boing` on `.did-press` (uses the `scale` property so it never fights `transform`). |
-| 3D scroll entrance | `data-reveal-group` children rotate up from `rotateX(-16deg)`. |
-| 3D showpiece | `HeroStack`: exploded layers in `preserve-3d`, auto-plays until touched. Layers above the selected one lift away and become dashed outlines so the selected layer is never hidden. |
+| Anything clickable answers a press | Add its selector to `PRESSABLE` in `feedback.tsx`. It gets `.is-pressed` while held (at least 120ms so taps on phones show). Style it with `transform: scale(.97)` or a color change. |
+| Physical button | `.button` presses to `scale(.97)`. |
+| Scroll entrance | `data-reveal` and `data-reveal-group` fade in and rise 16px. No rotation. |
+
+Do not bring back pointer tilt (`data-tilt`), click sparks, haptics, bounce
+(`boing`) or 3D scroll entrances unless Yvan asks again.
 
 Every new interactive element must have a visible `.is-pressed` state. Feedback must
 work with touch: never rely on `:hover` alone.
@@ -191,8 +189,7 @@ Rules for adding motion:
 - The hidden pre-reveal state is scoped to `html.js`; content must stay visible with
   JavaScript off.
 - Any new animated selector must be added to the `prefers-reduced-motion` block.
-- Infinite animations stay slow and small: the hero stack float and the status dot.
-  Do not add more.
+- Infinite animations stay slow and small: only the status dot. Do not add more.
 
 ## 5. Non-negotiables
 
@@ -241,10 +238,12 @@ AI-generated-looking art (the old cartoon robot) and emoji read as cheap to him.
 
 ## 8. Voice and content
 
+- Section headings are plain words. No numbered labels such as "01 / Work", and say
+  each fact once per page (role, contact links, monogram).
 - The site's hook is "I build AI that shows its work." Headlines should be short,
   first-person and concrete, not job-title labels.
 - Each project leads with a one-line hook (`positioningStatement`) and two or three
-  `highlights` chips.
+  `highlights`, shown as quiet text separated by dots, not pills.
 - AI projects put their retrieval and tuning design directly under the case-study
   hero via `aiSystem` in `src/content/projects.ts` (rendered by `AiSpotlight`).
 - Yvan's current position is Research Analyst, AI Development & Automation, UL
